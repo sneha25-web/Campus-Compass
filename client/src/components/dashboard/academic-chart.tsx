@@ -11,11 +11,12 @@ import {
 } from "recharts";
 
 const data = [
-  { name: "Data Structures", score: 85, color: "hsl(var(--chart-1))" },
-  { name: "Algorithms", score: 78, color: "hsl(var(--chart-2))" },
-  { name: "Web Dev", score: 92, color: "hsl(var(--chart-3))" },
-  { name: "Database", score: 88, color: "hsl(var(--chart-4))" },
-  { name: "Calculus", score: 70, color: "hsl(var(--chart-5))" },
+  { name: "Python", score: 92, color: "hsl(var(--chart-1))" },
+  { name: "DSTL", score: 78, color: "hsl(var(--chart-2))" },
+  { name: "UHV", score: 88, color: "hsl(var(--chart-3))" },
+  { name: "Data Structures", score: 85, color: "hsl(var(--chart-4))" },
+  { name: "Digital Electronics", score: 75, color: "hsl(var(--chart-5))" },
+  { name: "COA", score: 82, color: "hsl(var(--primary))" },
 ];
 
 export function AcademicChart() {

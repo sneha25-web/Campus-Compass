@@ -1,10 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Users, Code, Palette, Zap, BookOpen } from "lucide-react";
+import { Users, Code, Palette, Music, BookOpen } from "lucide-react";
 
 const clubs = [
-  { name: "Kalakrit", category: "Arts", icon: Palette, color: "bg-pink-100 text-pink-700 hover:bg-pink-200 border-pink-200" },
-  { name: "LevelUp", category: "Gaming", icon: Zap, color: "bg-yellow-100 text-yellow-700 hover:bg-yellow-200 border-yellow-200" },
+  { name: "Kalakrit", category: "Cultural", icon: Palette, color: "bg-pink-100 text-pink-700 hover:bg-pink-200 border-pink-200" },
+  { name: "LevelUp", category: "Dancing", icon: Music, color: "bg-purple-100 text-purple-700 hover:bg-purple-200 border-purple-200" },
   { name: "Minerva", category: "Literature", icon: BookOpen, color: "bg-blue-100 text-blue-700 hover:bg-blue-200 border-blue-200" },
   { name: "CodeChef", category: "Coding", icon: Code, color: "bg-green-100 text-green-700 hover:bg-green-200 border-green-200" },
 ];

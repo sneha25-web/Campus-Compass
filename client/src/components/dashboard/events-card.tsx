@@ -3,32 +3,39 @@ import { CalendarDays, MapPin } from "lucide-react";
 
 const events = [
   {
-    title: "Tech Symposium 2025",
+    title: "Genero",
     date: "Dec 18",
     time: "10:00 AM",
     location: "Main Auditorium",
-    type: "Academic",
+    type: "Fest",
   },
   {
-    title: "Kalakrit Art Exhibition",
+    title: "Kalakrit Recruitments",
     date: "Dec 20",
     time: "2:00 PM",
     location: "Student Center",
-    type: "Cultural",
+    type: "Recruitment",
   },
   {
-    title: "CodeChef Cook-Off",
+    title: "Clash of Coders",
     date: "Dec 22",
     time: "6:00 PM",
     location: "Lab 304",
     type: "Competition",
   },
   {
-    title: "LevelUp Gaming Night",
+    title: "Poetry Slam",
     date: "Dec 24",
-    time: "8:00 PM",
-    location: "Common Room",
-    type: "Social",
+    time: "5:00 PM",
+    location: "Amphitheater",
+    type: "Cultural",
+  },
+  {
+    title: "Minerva Debate Slam",
+    date: "Dec 26",
+    time: "4:00 PM",
+    location: "Seminar Hall",
+    type: "Debate",
   },
 ];
 
