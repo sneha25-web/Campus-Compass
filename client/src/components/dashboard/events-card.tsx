@@ -1,0 +1,68 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { CalendarDays, MapPin } from "lucide-react";
+
+const events = [
+  {
+    title: "Tech Symposium 2025",
+    date: "Dec 18",
+    time: "10:00 AM",
+    location: "Main Auditorium",
+    type: "Academic",
+  },
+  {
+    title: "Kalakrit Art Exhibition",
+    date: "Dec 20",
+    time: "2:00 PM",
+    location: "Student Center",
+    type: "Cultural",
+  },
+  {
+    title: "CodeChef Cook-Off",
+    date: "Dec 22",
+    time: "6:00 PM",
+    location: "Lab 304",
+    type: "Competition",
+  },
+  {
+    title: "LevelUp Gaming Night",
+    date: "Dec 24",
+    time: "8:00 PM",
+    location: "Common Room",
+    type: "Social",
+  },
+];
+
+export function EventsCard() {
+  return (
+    <Card className="h-full border-none shadow-sm hover:shadow-md transition-shadow duration-300">
+      <CardHeader className="pb-3 flex flex-row items-center justify-between">
+        <CardTitle className="text-lg font-medium text-muted-foreground">Upcoming Events</CardTitle>
+        <CalendarDays className="h-4 w-4 text-muted-foreground" />
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-4">
+          {events.map((event, index) => (
+            <div key={index} className="flex gap-4 items-start group">
+              <div className="flex flex-col items-center justify-center min-w-[3.5rem] bg-primary/10 rounded-lg p-2 text-primary">
+                <span className="text-xs font-bold uppercase">{event.date.split(" ")[0]}</span>
+                <span className="text-lg font-bold font-heading">{event.date.split(" ")[1]}</span>
+              </div>
+              <div className="space-y-1">
+                <h4 className="font-semibold text-sm group-hover:text-primary transition-colors cursor-pointer">
+                  {event.title}
+                </h4>
+                <div className="flex items-center text-xs text-muted-foreground gap-2">
+                  <span>{event.time}</span>
+                  <span>•</span>
+                  <span className="flex items-center gap-1">
+                    <MapPin className="h-3 w-3" /> {event.location}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

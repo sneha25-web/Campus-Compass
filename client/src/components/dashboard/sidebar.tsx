@@ -1,0 +1,74 @@
+import { Home, Calendar, Users, FileText, Settings, LogOut, Search } from "lucide-react";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import studentProfile from "@assets/generated_images/friendly_college_student_profile_picture.png";
+
+export function Sidebar() {
+  return (
+    <aside className="w-64 border-r bg-sidebar h-screen sticky top-0 flex flex-col hidden md:flex">
+      <div className="p-6">
+        <div className="flex items-center gap-2 mb-8">
+          <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">
+            <span className="text-primary-foreground font-bold font-heading">U</span>
+          </div>
+          <span className="font-bold text-xl font-heading tracking-tight">UniDesk</span>
+        </div>
+
+        <div className="relative mb-6">
+          <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <input
+            type="text"
+            placeholder="Search..."
+            className="w-full bg-secondary/50 rounded-md pl-9 pr-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+          />
+        </div>
+
+        <nav className="space-y-1">
+          <Button variant="secondary" className="w-full justify-start font-medium bg-secondary text-foreground">
+            <Home className="mr-2 h-4 w-4" />
+            Dashboard
+          </Button>
+          <Button variant="ghost" className="w-full justify-start font-medium text-muted-foreground hover:text-foreground">
+            <Calendar className="mr-2 h-4 w-4" />
+            Schedule
+          </Button>
+          <Button variant="ghost" className="w-full justify-start font-medium text-muted-foreground hover:text-foreground">
+            <Users className="mr-2 h-4 w-4" />
+            Clubs
+          </Button>
+          <Button variant="ghost" className="w-full justify-start font-medium text-muted-foreground hover:text-foreground">
+            <FileText className="mr-2 h-4 w-4" />
+            Academics
+          </Button>
+        </nav>
+      </div>
+
+      <div className="mt-auto p-6">
+        <nav className="space-y-1 mb-4">
+          <Button variant="ghost" className="w-full justify-start text-muted-foreground hover:text-foreground">
+            <Settings className="mr-2 h-4 w-4" />
+            Settings
+          </Button>
+          <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10">
+            <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </Button>
+        </nav>
+        
+        <Separator className="my-4" />
+        
+        <div className="flex items-center gap-3">
+          <Avatar className="h-10 w-10 border-2 border-primary/10">
+            <AvatarImage src={studentProfile} alt="Student" />
+            <AvatarFallback>JD</AvatarFallback>
+          </Avatar>
+          <div className="flex flex-col">
+            <span className="text-sm font-semibold">Alex Chen</span>
+            <span className="text-xs text-muted-foreground">Computer Science</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
