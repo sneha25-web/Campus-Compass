@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { CalendarDays, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
+import { HolidayCalendarDialog } from "./holiday-calendar";
 
 const events = [
   {
@@ -44,7 +45,7 @@ export function EventsCard() {
     <Card className="h-full border-none shadow-sm hover:shadow-md transition-shadow duration-300">
       <CardHeader className="pb-3 flex flex-row items-center justify-between">
         <CardTitle className="text-lg font-medium text-muted-foreground">Upcoming Events</CardTitle>
-        <CalendarDays className="h-4 w-4 text-muted-foreground" />
+        <HolidayCalendarDialog />
       </CardHeader>
       <CardContent>
         <div className="space-y-4">

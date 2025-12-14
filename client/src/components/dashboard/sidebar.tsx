@@ -4,9 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import studentProfile from "@assets/generated_images/friendly_college_student_profile_picture.png";
 
-export function Sidebar() {
+import { cn } from "@/lib/utils";
+
+interface SidebarProps {
+  className?: string;
+}
+
+export function Sidebar({ className }: SidebarProps) {
   return (
-    <aside className="w-64 border-r bg-sidebar h-screen sticky top-0 flex flex-col hidden md:flex">
+    <aside className={cn("w-64 border-r bg-sidebar h-screen sticky top-0 flex flex-col", className)}>
       <div className="p-6">
         <div className="flex items-center gap-2 mb-8">
           <div className="h-8 w-8 bg-primary rounded-lg flex items-center justify-center">

@@ -6,11 +6,16 @@ import { AcademicChart } from "@/components/dashboard/academic-chart";
 import { Button } from "@/components/ui/button";
 import { Bell, Menu } from "lucide-react";
 import backgroundPattern from "@assets/generated_images/subtle_minimalist_geometric_background_pattern.png";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { useState } from "react";
 
 export default function Dashboard() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-background flex font-sans">
-      <Sidebar />
+      {/* Desktop Sidebar */}
+      <Sidebar className="hidden md:flex" />
       
       <main className="flex-1 flex flex-col relative overflow-hidden">
         {/* Background Pattern Overlay */}
@@ -21,9 +26,16 @@ export default function Dashboard() {
 
         <header className="h-16 border-b bg-background/80 backdrop-blur-sm sticky top-0 z-10 px-6 flex items-center justify-between">
           <div className="flex items-center gap-4 md:hidden">
-            <Button variant="ghost" size="icon">
-              <Menu className="h-5 w-5" />
-            </Button>
+            <Sheet open={isSidebarOpen} onOpenChange={setIsSidebarOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="p-0 w-64 border-r">
+                <Sidebar className="h-full" />
+              </SheetContent>
+            </Sheet>
             <span className="font-bold text-xl font-heading">UniDesk</span>
           </div>
           
