@@ -11,6 +11,14 @@ interface SidebarProps {
 }
 
 export function Sidebar({ className }: SidebarProps) {
+  const name = localStorage.getItem("user_name") || "Alex Chen";
+  const initials = name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .substring(0, 2)
+    .toUpperCase();
+
   return (
     <aside className={cn("w-64 border-r bg-sidebar h-screen sticky top-0 flex flex-col", className)}>
       <div className="p-6">
@@ -67,10 +75,10 @@ export function Sidebar({ className }: SidebarProps) {
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10 border-2 border-primary/10">
             <AvatarImage src={studentProfile} alt="Student" />
-            <AvatarFallback>JD</AvatarFallback>
+            <AvatarFallback>{initials}</AvatarFallback>
           </Avatar>
           <div className="flex flex-col">
-            <span className="text-sm font-semibold">Alex Chen</span>
+            <span className="text-sm font-semibold">{name}</span>
             <span className="text-xs text-muted-foreground">Computer Science</span>
           </div>
         </div>

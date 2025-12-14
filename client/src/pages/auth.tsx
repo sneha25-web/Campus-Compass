@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,10 +9,21 @@ import loginImage from "@assets/generated_images/modern_university_campus_archit
 
 export default function AuthPage() {
   const [, setLocation] = useLocation();
+  const [email, setEmail] = useState("");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate login
+    
+    // Extract name from email (e.g., "john.doe@..." -> "John Doe")
+    const namePart = email.split('@')[0];
+    const name = namePart
+      .split(/[._]/) // Split by dot or underscore
+      .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+      .join(" ");
+      
+    localStorage.setItem("user_name", name || "Student");
+    localStorage.setItem("user_email", email);
+    
     setLocation("/dashboard");
   };
 
@@ -61,6 +73,8 @@ export default function AuthPage() {
                     type="email"
                     required
                     className="h-11"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
                 <div className="space-y-2">

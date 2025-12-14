@@ -11,6 +11,7 @@ import { useState } from "react";
 
 export default function Dashboard() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const name = localStorage.getItem("user_name") || "Alex";
 
   return (
     <div className="min-h-screen bg-background flex font-sans">
@@ -52,7 +53,7 @@ export default function Dashboard() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div>
                 <h1 className="text-3xl font-bold font-heading tracking-tight text-foreground">
-                  Good Morning, Alex!
+                  Good Morning, {name}!
                 </h1>
                 <p className="text-muted-foreground mt-1">Here's what's happening on campus today.</p>
               </div>
