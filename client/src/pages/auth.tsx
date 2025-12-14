@@ -14,10 +14,15 @@ export default function AuthPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Extract name from email (e.g., "john.doe@..." -> "John Doe")
+    // Extract name from email (e.g., "john.doe123@..." -> "John Doe")
     const namePart = email.split('@')[0];
-    const name = namePart
+    
+    // Only keep alphabetical characters and dots/underscores for separation
+    const cleanNamePart = namePart.replace(/[^a-zA-Z._]/g, '');
+
+    const name = cleanNamePart
       .split(/[._]/) // Split by dot or underscore
+      .filter(part => part.length > 0) // Remove empty strings
       .map(part => part.charAt(0).toUpperCase() + part.slice(1))
       .join(" ");
       

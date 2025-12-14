@@ -3,6 +3,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import studentProfile from "@assets/generated_images/friendly_college_student_profile_picture.png";
+import { Link, useLocation } from "wouter";
 
 import { cn } from "@/lib/utils";
 
@@ -11,6 +12,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ className }: SidebarProps) {
+  const [location] = useLocation();
   const name = localStorage.getItem("user_name") || "Alex Chen";
   const initials = name
     .split(" ")
@@ -39,10 +41,15 @@ export function Sidebar({ className }: SidebarProps) {
         </div>
 
         <nav className="space-y-1">
-          <Button variant="secondary" className="w-full justify-start font-medium bg-secondary text-foreground">
-            <Home className="mr-2 h-4 w-4" />
-            Dashboard
-          </Button>
+          <Link href="/dashboard">
+            <Button 
+              variant={location === "/dashboard" ? "secondary" : "ghost"} 
+              className={cn("w-full justify-start font-medium", location === "/dashboard" ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground")}
+            >
+              <Home className="mr-2 h-4 w-4" />
+              Dashboard
+            </Button>
+          </Link>
           <Button variant="ghost" className="w-full justify-start font-medium text-muted-foreground hover:text-foreground">
             <Calendar className="mr-2 h-4 w-4" />
             Schedule
@@ -51,10 +58,15 @@ export function Sidebar({ className }: SidebarProps) {
             <Users className="mr-2 h-4 w-4" />
             Clubs
           </Button>
-          <Button variant="ghost" className="w-full justify-start font-medium text-muted-foreground hover:text-foreground">
-            <FileText className="mr-2 h-4 w-4" />
-            Academics
-          </Button>
+          <Link href="/academics">
+            <Button 
+              variant={location === "/academics" ? "secondary" : "ghost"} 
+              className={cn("w-full justify-start font-medium", location === "/academics" ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-foreground")}
+            >
+              <FileText className="mr-2 h-4 w-4" />
+              Academics
+            </Button>
+          </Link>
         </nav>
       </div>
 
@@ -64,10 +76,12 @@ export function Sidebar({ className }: SidebarProps) {
             <Settings className="mr-2 h-4 w-4" />
             Settings
           </Button>
-          <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10">
-            <LogOut className="mr-2 h-4 w-4" />
-            Logout
-          </Button>
+          <Link href="/">
+             <Button variant="ghost" className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10">
+               <LogOut className="mr-2 h-4 w-4" />
+               Logout
+             </Button>
+          </Link>
         </nav>
         
         <Separator className="my-4" />
